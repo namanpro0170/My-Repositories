@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>namanpro0170 — App & Game Hub</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    :root {
+      --custom-bg: url('my%20file.jfif');
+      --glass-bg: rgba(24, 27, 38, 0.72);
+      --glass-hover: rgba(30, 34, 48, 0.88);
+      --glass-border: rgba(255, 255, 255, 0.14);
+      --text-main: #f8fafc;
+      --text-muted: #cbd5e1;
+      --accent: #facc15; /* Matches the yellow star & Pac-Man */
+      --accent-glow: rgba(250, 204, 21, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 2rem 1.25rem;
+      position: relative;
+      background-color: #363945;
+      background-image: var(--custom-bg);
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+    }
+
+    /* Subtle dark tint so text stays readable while keeping your art sharp */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 17, 26, 0.32);
+      z-index: 0;
+    }
+
+    .hub-container {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 780px;
+      text-align: center;
+    }
+
+    /* Profile Header */
+    .profile-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(24, 27, 38, 0.78);
+      border: 1px solid var(--glass-border);
+      padding: 0.45rem 1rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 1rem;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    h1 {
+      font-size: 2.6rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.4rem;
+      text-shadow: 0 3px 16px rgba(0, 0, 0, 0.75);
+    }
+
+    .tagline {
+      color: #f1f5f9;
+      font-size: 1.05rem;
+      font-weight: 500;
+      margin-bottom: 2.25rem;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+    }
+
+    /* Repository Cards Grid */
+    .repo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.25rem;
+      text-align: left;
+    }
+
+    .repo-card {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 18px;
+      padding: 1.75rem;
+      text-decoration: none;
+      color: inherit;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .repo-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+      background: var(--glass-hover);
+      box-shadow: 0 14px 34px var(--accent-glow);
+    }
+
+    .card-top {
+      margin-bottom: 1.5rem;
+    }
+
+    .app-icon {
+      font-size: 2rem;
+      margin-bottom: 0.85rem;
+      display: inline-block;
+    }
+
+    .repo-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+      color: #ffffff;
+    }
+
+    .repo-desc {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .tags {
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .launch-link {
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    /* Bottom GitHub Profile Link */
+    footer {
+      margin-top: 2.25rem;
+      display: inline-block;
+      background: rgba(24, 27, 38, 0.75);
+      border: 1px solid var(--glass-border);
+      padding: 0.6rem 1.25rem;
+      border-radius: 999px;
+      backdrop-filter: blur(10px);
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 480px) {
+      h1 {
+        font-size: 2rem;
+      }
+      .repo-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="hub-container">
+    <div class="profile-badge">⚡ Official Project Launcher</div>
+    <h1>namanpro0170</h1>
+    <p class="tagline">Quick access to my games, apps, and direct downloads</p>
+
+    <main class="repo-grid">
+      <!-- Project 1: Space Notepad -->
+      <a href="https://github.io" class="repo-card">
+        <div class="card-top">
+          <span class="app-icon">📝</span>
+          <h2 class="repo-title">Space Notepad</h2>
+          <p class="repo-desc">Fast, distraction-free text editor with custom wallpapers, live character tracking, and local file saving.</p>
+        </div>
+        <div class="card-footer">
+          <span class="tags">Web • Windows • Android</span>
+          <span class="launch-link">Open Hub →</span>
+        </div>
+      </a>
+
+      <!-- Project 2: Robloxx Road To Obby -->
+      <a href="https://github.io" class="repo-card">
+        <div class="card-top">
+          <span class="app-icon">🎮</span>
+          <h2 class="repo-title">Robloxx Road To Obby</h2>
+          <p class="repo-desc">Direct Android APK download hub featuring Version 5 3D and all legacy builds.</p>
+        </div>
+        <div class="card-footer">
+          <span class="tags">Android APK</span>
+          <span class="launch-link">Download →</span>
+        </div>
+      </a>
+    </main>
+
+    <footer>
+      Built by <a href="https://github.com" target="_blank">namanpro0170</a> • Hosted on GitHub Pages
+    </footer>
+  </div>
+
+</body>
+</html>
